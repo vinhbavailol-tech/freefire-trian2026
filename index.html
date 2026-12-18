@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garena Free Fire - Cổng Nhận Kim Cương Tri Ân Cộng Đồng</title>
+    <!-- Thêm icon Free Fire trên tab trình duyệt -->
+    <link rel="icon" href="https://dl.dir.freefiremobile.com/garena/entry/ff/vn/favicon.ico" type="image/x-icon">
+    <!-- Font Gaming Roboto -->
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ffaa00;
+            --primary-glow: #ff7700;
+            --garena-red: #e61c23;
+            --bg-dark: #0a0d14;
+            --card-bg: rgba(18, 24, 38, 0.95);
+            --border-glow: #1e293b;
+            --diamond-blue: #00d2ff;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Roboto', sans-serif; }
+        body { 
+            background: #070a10 radial-gradient(circle at top, #141d30 0%, #070a10 80%); 
+            color: #f8fafc; 
+            min-height: 100vh; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* Thanh thông báo chạy ngang đầu trang */
+        .marquee-container {
+            width: 100%;
+            background: rgba(10, 15, 26, 0.9);
+            border-bottom: 2px solid #ffaa0044;
+            padding: 8px 0;
+            font-size: 13px;
+            overflow: hidden;
+            white-space: nowrap;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(5px);
+        }
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 30s linear infinite;
+        }
+        .marquee-item {
+            display: inline-flex;
+            align-items: center;
+            margin-right: 40px;
+            color: #cbd5e1;
+        }
+        .marquee-item .id { color: #ffaa00; font-weight: bold; margin: 0 5px; }
+        .marquee-item .kc { color: #00d2ff; font-weight: bold; }
+        .badge-live {
+            background: var(--garena-red);
+            color: white;
+            padding: 1px 6px;
+            font-size: 10px;
+            font-weight: bold;
+            border-radius: 4px;
+            margin-right: 8px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes marquee {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
+        }
+        @keyframes pulse {
+            0% { opacity: 0.6; }
+            50% { opacity: 1; }
+            100% { opacity: 0.6; }
+        }
+
+        /* Container chính */
+        .wrapper {
+            width: 100%;
+            max-width: 500px;
+            padding: 12px;
+            margin-bottom: 40px;
+        }
+
+        /* Banner Garena x Free Fire */
+        .banner-box {
+            position: relative;
+            width: 100%;
+            border-radius: 16px 16px 0 0;
+            overflow: hidden;
+            border: 2px solid #23314a;
+            border-bottom: none;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+            aspect-ratio: 16/9;
+        }
+        .banner-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .banner-badge-top {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(0, 0, 0, 0.75);
+            border: 1px solid #ffaa00;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: bold;
+            color: #ffaa00;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .banner-badge-top span {
+            width: 7px;
+            height: 7px;
+            background: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        /* Card form */
+        .main-card {
+            background: var(--card-bg);
+            border: 2px solid #23314a;
+            border-top: 1px solid #ffaa00aa;
+            border-radius: 0 0 16px 16px;
+            padding: 20px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.7);
+            position: relative;
+        }
+
+        /* Header sự kiện */
+        .event-info {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #1e293b;
+            padding-bottom: 15px;
+        }
+        .event-info h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 20px;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .event-info p {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
+
+        /* Form Nhập ID */
+        .step-container {
+            margin-bottom: 22px;
+        }
+        .step-header {
+            font-family: 'Oswald', sans-serif;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #ffaa00;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .step-num {
+            background: #ffaa00;
+            color: #000;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 900;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            gap: 8px;
+        }
+        .input-id {
+            flex: 1;
+            background: #0b111c;
+            border: 2px solid #2a3a52;
+            border-radius: 10px;
+            padding: 14px 16px;
+            font-size: 16px;
+            color: #fff;
+            outline: none;
+            transition: all 0.25s;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+        .input-id:focus {
+            border-color: #ffaa00;
+            box-shadow: 0 0 10px rgba(255, 170, 0, 0.2);
+        }
+        .btn-verify {
+            background: linear-gradient(135deg, #2a3a52 0%, #1a2536 100%);
+            color: #fff;
+            border: 1px solid #3d5375;
+            border-radius: 10px;
+            padding: 0 18px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            min-width: 105px;
+        }
+        .btn-verify:hover {
+            background: #ffaa00;
+            color: #000;
+            border-color: #ffaa00;
+        }
+
+        /* Status ID */
+        .status-box {
+            margin-top: 10px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 12.5px;
+            display: none;
+            align-items: center;
+            gap: 8px;
+        }
+        .status-box.success {
+            display: flex;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            color: #34d399;
+        }
+        .status-box.error {
+            display: flex;
+            background: rgba(239, 68, 68, 0.12);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            color: #f87171;
+        }
+
+        /* Gói Kim Cương */
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        .pkg-card {
+            background: #0b111c;
+            border: 2px solid #23314a;
+            border-radius: 12px;
+            padding: 16px 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+            overflow: hidden;
+            user-select: none;
+        }
+        .pkg-card:hover {
+            border-color: #3b5070;
+        }
+        .pkg-card.selected {
+            border-color: #ffaa00;
+            background: rgba(255, 170, 0, 0.08);
+            box-shadow: 0 0 15px rgba(255, 170, 0, 0.15);
+        }
+        .pkg-tag {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: #ffaa00;
+            color: #000;
+            font-size: 9px;
+            font-weight: 900;
+            padding: 2px 8px;
+            border-bottom-left-radius: 8px;
+            text-transform: uppercase;
+        }
+        .pkg-tag.hot {
+            background: #ef4444;
+            color: white;
+        }
+        .pkg-icon {
+            font-size: 28px;
+            margin-bottom: 6px;
+            filter: drop-shadow(0 4px 6px rgba(0,210,255,0.4));
+        }
+        .pkg-amt {
+            font-family: 'Oswald', sans-serif;
+            font-size: 18px;
+            color: #fff;
+            margin-bottom: 3px;
+        }
+        .pkg-cost {
+            font-size: 12px;
+            color: #10b981;
+            font-weight: bold;
+        }
+        .pkg-old {
+            text-decoration: line-through;
+            color: #64748b;
+            font-size: 11px;
+            margin-right: 4px;
+        }
+
+        /* Nút xác nhận nhận quà */
+        .btn-claim {
+            width: 100%;
+            background: linear-gradient(135deg, #ff9900 0%, #ff5500 100%);
+            color: #000;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 18px;
+            text-transform: uppercase;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 20px rgba(255, 120, 0, 0.4);
+            margin-top: 10px;
+        }
+        .btn-claim:disabled {
+            background: #232d3d;
+            color: #64748b;
+            cursor: not-allowed;
+            box-shadow: none;
+            border: 1px solid #2d3b52;
+        }
+        .btn-claim:not(:disabled):active {
+            transform: scale(0.98);
+        }
+
+        /* Footer bản quyền Garena */
+        .footer {
+            text-align: center;
+            font-size: 11px;
+            color: #475569;
+            margin-top: 20px;
+            line-height: 1.5;
+        }
+        .footer img {
+            height: 18px;
+            opacity: 0.5;
+            margin-bottom: 6px;
+        }
+
+        /* Modal Popup Xử lý */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(3, 5, 10, 0.9);
+            backdrop-filter: blur(6px);
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .modal-box {
+            background: #111724;
+            border: 2px solid #2b3b54;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 400px;
+            padding: 24px;
+            text-align: center;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.8);
+        }
+
+        /* Thanh Tiến Trình Loading */
+        .loader-ring {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(255, 170, 0, 0.1);
+            border-top: 4px solid #ffaa00;
+            border-radius: 50%;
+            margin: 0 auto 16px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .progress-container {
+            background: #070b12;
+            height: 8px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 16px 0 10px;
+            border: 1px solid #1e293b;
+        }
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #ff9900, #10b981);
+            transition: width 0.3s;
+        }
+        .progress-status {
+            font-size: 13px;
+            color: #94a3b8;
+            min-height: 20px;
+        }
+
+        /* Thành công */
+        .success-checkmark {
+            width: 64px;
+            height: 64px;
+            background: rgba(16, 185, 129, 0.15);
+            border: 2px solid #10b981;
+            color: #10b981;
+            font-size: 36px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin: 0 auto 14px;
+            animation: pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes pop {
+            0% { transform: scale(0.6); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .success-title {
+            color: #10b981;
+            font-family: 'Oswald', sans-serif;
+            font-size: 20px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+        .success-desc {
+            font-size: 12.5px;
+            color: #cbd5e1;
+            margin-bottom: 16px;
+        }
+
+        .receipt-card {
+            background: #080d17;
+            border: 1px dashed #2a3a52;
+            border-radius: 10px;
+            padding: 14px;
+            text-align: left;
+            margin-bottom: 16px;
+        }
+        .receipt-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+        .receipt-item:last-child { margin-bottom: 0; }
+        .receipt-lbl { color: #64748b; }
+        .receipt-val { color: #f8fafc; font-weight: bold; }
+
+        .count-up-box {
+            background: rgba(255, 170, 0, 0.08);
+            border: 1px solid rgba(255, 170, 0, 0.3);
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            color: #ffaa00;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            font-weight: bold;
+        }
+        .count-num {
+            font-family: 'Oswald', sans-serif;
+            font-size: 18px;
+            color: #00d2ff;
+        }
+
+        .notice-box {
+            background: rgba(251, 191, 36, 0.08);
+            border: 1px solid rgba(251, 191, 36, 0.25);
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 11.5px;
+            color: #fbbf24;
+            line-height: 1.4;
+            text-align: left;
+            margin-bottom: 18px;
+        }
+
+        .btn-done {
+            width: 100%;
+            background: #1e293b;
+            color: #fff;
+            border: 1px solid #334155;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-done:hover {
+            background: #2d3d54;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Dòng thông báo chạy trực tiếp -->
+    <div class="marquee-container">
+        <div class="marquee-content" id="tickerContent">
+            <!-- Tự động sinh nội dung JS -->
+        </div>
+    </div>
+
+    <div class="wrapper">
+        <!-- Banner Garena Free Fire đã tạo -->
+        <div class="banner-box">
+            <div class="banner-badge-top"><span></span> SỰ KIỆN ĐANG DIỄN RA</div>
+            <img src="fc8f68ea-3950-5aaa-a89d-a054c8dbbd6a.jpg" alt="Free Fire Event Banner">
+        </div>
+
+        <div class="main-card">
+            <div class="event-info">
+                <h2>Tri Ân Game Thủ Free Fire VN</h2>
+                <p>Ưu đãi độc quyền 0đ - Mỗi ID chỉ nhận tối đa 01 gói quà / ngày</p>
+            </div>
+
+            <!-- Bước 1: ID -->
+            <div class="step-container">
+                <div class="step-header">
+                    <span class="step-num">1</span> Nhập ID Nhân Vật (Free Fire)
+                </div>
+                <div class="input-wrapper">
+                    <input type="text" id="playerId" class="input-id" placeholder="Nhập ID (Ví dụ: 10948291)" maxlength="12" oninput="cleanInput(this)">
+                    <button class="btn-verify" id="btnVerify" onclick="verifyPlayerId()">Kiểm tra</button>
+                </div>
+                <div id="statusBox" class="status-box"></div>
+            </div>
+
+            <!-- Bước 2: Chọn gói -->
+            <div class="step-container">
+                <div class="step-header">
+                    <span class="step-num">2</span> Chọn Gói Kim Cương Hỗ Trợ (0đ)
+                </div>
+                <div class="packages-grid">
+                    <div class="pkg-card" onclick="selectPkg(this, '1.050 Kim Cương', 1050)">
+                        <div class="pkg-tag">Phổ biến</div>
+                        <div class="pkg-icon">💎</div>
+                        <div class="pkg-amt">1.050 KC</div>
+                        <div class="pkg-cost"><span class="pkg-old">180K</span> Miễn Phí</div>
+                    </div>
+                    <div class="pkg-card" onclick="selectPkg(this, '2.200 Kim Cương', 2200)">
+                        <div class="pkg-icon">💎</div>
+                        <div class="pkg-amt">2.200 KC</div>
+                        <div class="pkg-cost"><span class="pkg-old">380K</span> Miễn Phí</div>
+                    </div>
+                    <div class="pkg-card" onclick="selectPkg(this, '5.600 Kim Cương', 5600)">
+                        <div class="pkg-tag hot">Ưu đãi lớn</div>
+                        <div class="pkg-icon">💎</div>
+                        <div class="pkg-amt">5.600 KC</div>
+                        <div class="pkg-cost"><span class="pkg-old">950K</span> Miễn Phí</div>
+                    </div>
+                    <div class="pkg-card" onclick="selectPkg(this, '11.500 Kim Cương', 11500)">
+                        <div class="pkg-tag hot">Giới hạn</div>
+                        <div class="pkg-icon">👑</div>
+                        <div class="pkg-amt">11.500 KC</div>
+                        <div class="pkg-cost"><span class="pkg-old">1.900K</span> Miễn Phí</div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-claim" id="btnClaim" disabled onclick="startProcessing()">
+                Xác Nhận Nhận Kim Cương
+            </button>
+        </div>
+
+        <div class="footer">
+            <img src="https://logodownload.org/wp-content/uploads/2019/11/garena-logo-3.png" alt="Garena Logo" onerror="this.style.display='none'">
+            <p>© 2026 Garena International. Trademarks belong to their respective owners.</p>
+            <p>Sự kiện thuộc chuỗi hoạt động tri ân cộng đồng Free Fire Việt Nam.</p>
+        </div>
+    </div>
+
+    <!-- Modal Loading & Thành công -->
+    <div class="modal-overlay" id="modalOverlay">
+        <!-- Box Loading -->
+        <div class="modal-box" id="loadingBox">
+            <div class="loader-ring"></div>
+            <h3 style="font-family: 'Oswald', sans-serif; font-size: 18px; margin-bottom: 4px;">Đang xử lý giao dịch...</h3>
+            <p style="font-size: 12px; color: #64748b;">Vui lòng giữ kết nối, không đóng tab này</p>
+            
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <div class="progress-status" id="progressStatus">Đang chuẩn bị kết nối API Garena...</div>
+        </div>
+
+        <!-- Box Thành công -->
+        <div class="modal-box" id="successBox" style="display: none;">
+            <div class="success-checkmark">✓</div>
+            <h3 class="success-title">Đã Duyệt Thành Công!</h3>
+            <p class="success-desc">Yêu cầu nhận vật phẩm đã được xác nhận vào hệ thống.</p>
+
+            <div class="count-up-box">
+                <span>Đang chuyển:</span>
+                <span class="count-num" id="countUpNum">+0</span> 💎
+            </div>
+
+            <div class="receipt-card">
+                <div class="receipt-item">
+                    <span class="receipt-lbl">Mã giao dịch:</span>
+                    <span class="receipt-val" id="recTx">#FF-849201</span>
+                </div>
+                <div class="receipt-item">
+                    <span class="receipt-lbl">ID nhân vật:</span>
+                    <span class="receipt-val" id="recId">---</span>
+                </div>
+                <div class="receipt-item">
+                    <span class="receipt-lbl">Gói nhận:</span>
+                    <span class="receipt-val" style="color: #00d2ff;" id="recPkg">---</span>
+                </div>
+                <div class="receipt-item">
+                    <span class="receipt-lbl">Hình thức:</span>
+                    <span class="receipt-val" style="color: #10b981;">Hỗ trợ 0đ (Sự kiện)</span>
+                </div>
+            </div>
+
+            <div class="notice-box">
+                ⚠️ <b>LƯU Ý QUAN TRỌNG:</b> Do số lượng nhận ưu đãi quá đông, kim cương đang được xử lý qua hàng đợi. Dự kiến vật phẩm sẽ gửi vào <b>Hộp thư game</b> sau <b>5 - 15 phút</b>. Vui lòng vào game sau thời gian trên để kiểm tra thư.
+            </div>
+
+            <button class="btn-done" onclick="finishAll()">Hoàn Tất & Đóng</button>
+        </div>
+    </div>
+
+    <!-- Hiệu ứng âm thanh chân thật -->
+    <audio id="soundClick" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-84.wav" preload="auto"></audio>
+    <audio id="soundSuccess" src="https://assets.mixkit.co/active_storage/sfx/2019/2019-84.wav" preload="auto"></audio>
+    <audio id="soundTick" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-84.wav" preload="auto"></audio>
+
+    <script>
+        let isVerified = false;
+        let selectedPkgName = "";
+        let selectedPkgAmount = 0;
+        let finalPlayerId = "";
+
+        // Chạy âm thanh
+        function playSfx(id) {
+            try {
+                const audio = document.getElementById(id);
+                if (audio) {
+                    audio.currentTime = 0;
+                    audio.play().catch(e => console.log('Âm thanh bị trình duyệt chặn, cần tương tác trước'));
+                }
+            } catch(e){}
+        }
+
+        // Tự động sinh ticker thông báo người nhận quà giả
+        function initTicker() {
+            const container = document.getElementById('tickerContent');
+            let html = '';
+            for (let i = 0; i < 15; i++) {
+                const randomId = Math.floor(10000000 + Math.random() * 90000000);
+                const pkgs = ['1.050 KC', '2.200 KC', '5.600 KC', '11.500 KC'];
+                const pkg = pkgs[Math.floor(Math.random() * pkgs.length)];
+                html += `
+                    <div class="marquee-item">
+                        <span class="badge-live">LIVE</span>
+                        ID <span class="id">${randomId}***</span> vừa nhận thành công <span class="kc">${pkg}</span>
+                    </div>
+                `;
+            }
+            container.innerHTML = html + html; // Nhân đôi để chạy mượt
+        }
+        initTicker();
+
+        function cleanInput(el) {
+            el.value = el.value.replace(/[^0-9]/g, '');
+        }
+
+        // Kiểm tra ID nhân vật
+        function verifyPlayerId() {
+            playSfx('soundClick');
+            const idVal = document.getElementById('playerId').value.trim();
+            const statusBox = document.getElementById('statusBox');
+            const btn = document.getElementById('btnVerify');
+
+            if (idVal.length < 8) {
+                statusBox.className = 'status-box error';
+                statusBox.innerHTML = '❌ ID không hợp lệ. Vui lòng nhập ID gồm 8 - 11 số.';
+                isVerified = false;
+                checkReady();
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerText = 'Đang tìm...';
+            statusBox.style.display = 'none';
+
+            setTimeout(() => {
+                btn.disabled = false;
+                btn.innerText = 'Kiểm tra';
+                isVerified = true;
+                finalPlayerId = idVal;
+                statusBox.className = 'status-box success';
+                statusBox.innerHTML = `✅ Đã tìm thấy tài khoản ID: <b>${idVal}</b> (Khu vực: VN) - <i>Đủ điều kiện sự kiện!</i>`;
+                checkReady();
+            }, 1300);
+        }
+
+        // Chọn gói quà
+        function selectPkg(el, name, amount) {
+            playSfx('soundClick');
+            document.querySelectorAll('.pkg-card').forEach(c => c.classList.remove('selected'));
+            el.classList.add('selected');
+            selectedPkgName = name;
+            selectedPkgAmount = amount;
+            checkReady();
+        }
+
+        function checkReady() {
+            const btn = document.getElementById('btnClaim');
+            btn.disabled = !(isVerified && selectedPkgName);
+        }
+
+        // Xử lý nạp quà
+        function startProcessing() {
+            playSfx('soundClick');
+            const overlay = document.getElementById('modalOverlay');
+            const loadBox = document.getElementById('loadingBox');
+            const succBox = document.getElementById('successBox');
+            const bar = document.getElementById('progressBar');
+            const statusText = document.getElementById('progressStatus');
+
+            overlay.style.display = 'flex';
+            loadBox.style.display = 'block';
+            succBox.style.display = 'none';
+            bar.style.width = '0%';
+
+            const steps = [
+                { p: 15, text: 'Đang kết nối cổng dịch vụ Garena...' },
+                { p: 35, text: 'Xác minh quyền lợi ID ' + finalPlayerId + '...' },
+                { p: 55, text: 'Khởi tạo gói vật phẩm ' + selectedPkgName + '...' },
+                { p: 75, text: 'Mã hóa gói dữ liệu & liên kết Hộp thư...' },
+                { p: 90, text: 'Đang gửi gói quà vào hàng chờ máy chủ...' },
+                { p: 100, text: 'Hoàn tất giao dịch!' }
+            ];
+
+            let stepIdx = 0;
+            const timer = setInterval(() => {
+                if (stepIdx < steps.length) {
+                    bar.style.width = steps[stepIdx].p + '%';
+                    statusText.innerText = steps[stepIdx].text;
+                    stepIdx++;
+                } else {
+                    clearInterval(timer);
+                    setTimeout(() => {
+                        loadBox.style.display = 'none';
+                        succBox.style.display = 'block';
+                        playSfx('soundSuccess');
+
+                        // Ghi hóa đơn
+                        document.getElementById('recTx').innerText = '#FF-' + Math.floor(100000 + Math.random() * 900000);
+                        document.getElementById('recId').innerText = finalPlayerId;
+                        document.getElementById('recPkg').innerText = selectedPkgName;
+
+                        // Hiệu ứng nhảy số kim cương tăng vèo vèo
+                        let currentCount = 0;
+                        const targetCount = selectedPkgAmount;
+                        const duration = 1200; // ms
+                        const stepTime = 20;
+                        const increment = Math.ceil(targetCount / (duration / stepTime));
+
+                        const counterTimer = setInterval(() => {
+                            currentCount += increment;
+                            if (currentCount >= targetCount) {
+                                currentCount = targetCount;
+                                clearInterval(counterTimer);
+                            }
+                            document.getElementById('countUpNum').innerText = '+' + currentCount.toLocaleString();
+                            playSfx('soundTick');
+                        }, stepTime);
+
+                    }, 400);
+                }
+            }, 800);
+        }
+
+        function finishAll() {
+            playSfx('soundClick');
+            document.getElementById('modalOverlay').style.display = 'none';
+            // Khóa nút luôn
+            const btn = document.getElementById('btnClaim');
+            btn.disabled = true;
+            btn.innerText = 'ID này đã nhận ưu đãi thành công';
+        }
+    </script>
+</body>
+</html>
