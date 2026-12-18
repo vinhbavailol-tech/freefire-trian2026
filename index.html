@@ -3,268 +3,333 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trung Tâm Nạp Thẻ & Ưu Đãi Game</title>
+    <title>Trung Tâm Nạp Thẻ Garena</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-        body { background-color: #f4f5f7; color: #1f2937; min-height: 100vh; display: flex; flex-direction: column; }
+        body { background-color: #f3f4f6; color: #1f2937; min-height: 100vh; display: flex; flex-direction: column; }
+
+        /* Thanh điều hướng Garena */
+        .navbar { background: #ffffff; border-bottom: 1px solid #e5e7eb; padding: 12px 20px; display: flex; justify-content: center; position: sticky; top: 0; z-index: 40; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+        .nav-inner { width: 100%; max-width: 720px; display: flex; justify-content: space-between; align-items: center; }
+        .garena-brand { display: flex; align-items: center; gap: 10px; }
+        .garena-text { font-weight: 800; font-size: 18px; color: #e11d48; letter-spacing: -0.5px; }
+        .divider { width: 1px; height: 18px; background: #d1d5db; }
+        .center-title { font-size: 14px; font-weight: 600; color: #374151; }
+        .region-badge { font-size: 12px; color: #4b5563; background: #f3f4f6; padding: 5px 10px; border-radius: 6px; font-weight: 500; display: flex; align-items: center; gap: 5px; }
+
+        /* Banner chọn game */
+        .game-banner-wrap { background: linear-gradient(135deg, #111827 0%, #1f2937 100%); padding: 20px 15px; color: #fff; }
+        .game-banner { max-width: 720px; margin: 0 auto; display: flex; align-items: center; gap: 16px; }
+        .ff-logo { width: 64px; height: 64px; border-radius: 14px; background: #000; border: 2px solid #f59e0b; display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 4px 12px rgba(0,0,0,0.4); }
+        .ff-logo span:first-child { font-weight: 900; font-size: 22px; color: #fff; line-height: 1; letter-spacing: 1px; }
+        .ff-logo span:last-child { font-size: 8px; font-weight: 700; color: #f59e0b; text-transform: uppercase; margin-top: 2px; }
+        .game-meta h1 { font-size: 19px; font-weight: 700; margin-bottom: 4px; }
+        .game-meta p { font-size: 13px; color: #9ca3af; }
+
+        /* Container chính */
+        .container { width: 100%; max-width: 720px; margin: 20px auto; padding: 0 15px; flex: 1; }
+
+        /* Khối nội dung */
+        .card { background: #ffffff; border-radius: 10px; padding: 20px; border: 1px solid #e5e7eb; margin-bottom: 16px; box-shadow: 0 1px 2px rgba(0,0,0,0.02); }
+        .card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+        .step-num { background: #e11d48; color: #fff; width: 22px; height: 22px; border-radius: 4px; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+        .card-title { font-size: 16px; font-weight: 700; color: #111827; }
+
+        /* Bước 1: Nhập ID */
+        .login-box { display: flex; gap: 10px; }
+        .uid-input { flex: 1; border: 1px solid #d1d5db; border-radius: 8px; padding: 12px 14px; font-size: 15px; outline: none; transition: 0.2s; }
+        .uid-input:focus { border-color: #e11d48; box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.1); }
+        .btn-login { background: #e11d48; color: #fff; border: none; border-radius: 8px; padding: 0 22px; font-weight: 600; font-size: 14px; cursor: pointer; transition: 0.2s; }
+        .btn-login:hover { background: #be123c; }
         
-        /* Thanh điều hướng trên cùng */
-        .navbar { background: #ffffff; border-bottom: 1px solid #e5e7eb; padding: 14px 20px; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 3px rgba(0,0,0,0.03); }
-        .nav-inner { width: 100%; max-width: 680px; display: flex; justify-content: space-between; align-items: center; }
-        .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; color: #111827; }
-        .brand-logo { width: 28px; height: 28px; background: #dc2626; color: white; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 16px; }
-        .nav-tag { font-size: 12px; color: #6b7280; background: #f3f4f6; padding: 4px 10px; border-radius: 4px; }
+        .player-info { margin-top: 12px; padding: 10px 14px; border-radius: 8px; font-size: 13px; display: none; }
+        .player-info.success { display: flex; align-items: center; justify-content: space-between; background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; }
+        .player-info.error { display: block; background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
 
-        /* Khung chính */
-        .container { width: 100%; max-width: 680px; margin: 20px auto; padding: 0 15px; flex: 1; }
+        /* Bước 2: Mệnh giá nạp */
+        .price-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        @media (min-width: 560px) { .price-grid { grid-template-columns: repeat(3, 1fr); } }
+
+        .price-item { border: 1.5px solid #e5e7eb; border-radius: 8px; padding: 14px; cursor: pointer; transition: 0.15s; background: #fff; position: relative; }
+        .price-item:hover { border-color: #9ca3af; }
+        .price-item.selected { border-color: #e11d48; background: #fff1f2; }
+        .price-item.selected::after { content: "✓"; position: absolute; top: 0; right: 0; background: #e11d48; color: #fff; font-size: 11px; font-weight: bold; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; border-bottom-left-radius: 8px; border-top-right-radius: 6px; }
         
-        /* Banner thông tin game */
-        .game-header { background: #ffffff; border-radius: 10px; padding: 16px 20px; display: flex; align-items: center; gap: 15px; border: 1px solid #e5e7eb; margin-bottom: 16px; }
-        .game-icon { width: 54px; height: 54px; border-radius: 12px; background: linear-gradient(135deg, #1e293b, #0f172a); color: #fbbf24; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 20px; flex-shrink: 0; }
-        .game-info h1 { font-size: 17px; font-weight: 700; color: #111827; margin-bottom: 4px; }
-        .game-info p { font-size: 13px; color: #6b7280; }
+        .kc-row { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 15px; color: #111827; margin-bottom: 6px; }
+        .bonus-tag { font-size: 11px; color: #e11d48; background: #ffe4e6; padding: 1px 6px; border-radius: 4px; font-weight: 600; display: inline-block; margin-bottom: 8px; }
+        .vnd-price { font-size: 14px; font-weight: 700; color: #374151; border-top: 1px solid #f3f4f6; padding-top: 8px; }
 
-        /* Các bước nạp */
-        .section-card { background: #ffffff; border-radius: 10px; padding: 20px; border: 1px solid #e5e7eb; margin-bottom: 16px; }
-        .section-title { font-size: 15px; font-weight: 700; color: #111827; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
-        .step-badge { background: #dc2626; color: #fff; width: 20px; height: 20px; border-radius: 4px; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; }
+        /* Bước 3: Phương thức thanh toán */
+        .pay-methods { display: grid; grid-template-columns: 1fr; gap: 10px; }
+        @media (min-width: 560px) { .pay-methods { grid-template-columns: repeat(2, 1fr); } }
 
-        /* Form nhập ID */
-        .input-row { display: flex; gap: 10px; }
-        .input-id { flex: 1; border: 1px solid #d1d5db; border-radius: 8px; padding: 11px 14px; font-size: 15px; outline: none; transition: 0.2s; }
-        .input-id:focus { border-color: #dc2626; box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1); }
-        .btn-login { background: #dc2626; color: #fff; border: none; border-radius: 8px; padding: 0 20px; font-weight: 600; font-size: 14px; cursor: pointer; transition: 0.2s; }
-        .btn-login:hover { background: #b91c1c; }
+        .pay-option { border: 1.5px solid #e5e7eb; border-radius: 8px; padding: 12px 14px; display: flex; align-items: center; gap: 12px; cursor: pointer; transition: 0.15s; }
+        .pay-option:hover { border-color: #9ca3af; }
+        .pay-option.selected { border-color: #e11d48; background: #fff1f2; }
+        .pay-icon { width: 32px; height: 32px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; color: #fff; flex-shrink: 0; }
+        .pay-name { font-size: 14px; font-weight: 600; color: #111827; }
+        .pay-desc { font-size: 11px; color: #6b7280; }
 
-        .id-result { margin-top: 10px; font-size: 13px; display: none; padding: 10px 12px; border-radius: 6px; }
-        .id-result.ok { display: block; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
-        .id-result.err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+        /* Thanh thanh toán dưới cùng */
+        .checkout-bar { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; gap: 15px; }
+        .total-info span { display: block; font-size: 12px; color: #6b7280; }
+        .total-info strong { font-size: 18px; color: #e11d48; }
+        .btn-submit { background: #e11d48; color: #fff; border: none; padding: 12px 28px; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; transition: 0.2s; }
+        .btn-submit:disabled { background: #d1d5db; color: #9ca3af; cursor: not-allowed; }
+        .btn-submit:not(:disabled):hover { background: #be123c; }
 
-        /* Bảng chọn gói nạp */
-        .pkg-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-        @media (min-width: 540px) { .pkg-grid { grid-template-columns: repeat(3, 1fr); } }
-        
-        .pkg-box { border: 1.5px solid #e5e7eb; border-radius: 8px; padding: 14px 12px; cursor: pointer; transition: 0.15s; position: relative; background: #fff; display: flex; flex-direction: column; justify-content: space-between; }
-        .pkg-box:hover { border-color: #9ca3af; }
-        .pkg-box.active { border-color: #dc2626; background: #fef2f2; }
-        .pkg-top { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 15px; color: #111827; margin-bottom: 8px; }
-        .pkg-bottom { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #f3f4f6; padding-top: 8px; font-size: 13px; }
-        .price-free { color: #dc2626; font-weight: 700; }
-        .price-old { color: #9ca3af; text-decoration: line-through; font-size: 11px; }
+        .footer { text-align: center; padding: 24px 15px; font-size: 12px; color: #6b7280; }
 
-        /* Phương thức thanh toán */
-        .method-list { display: flex; flex-direction: column; gap: 10px; }
-        .method-item { border: 1.5px solid #e5e7eb; border-radius: 8px; padding: 12px 15px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-size: 14px; }
-        .method-item.active { border-color: #dc2626; background: #fef2f2; font-weight: 600; }
-        .method-tag { font-size: 11px; background: #fee2e2; color: #dc2626; padding: 2px 8px; border-radius: 4px; font-weight: 600; }
-
-        /* Nút thanh toán */
-        .btn-pay { width: 100%; background: #dc2626; color: #fff; border: none; padding: 14px; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; transition: 0.2s; }
-        .btn-pay:disabled { background: #d1d5db; color: #9ca3af; cursor: not-allowed; }
-        .btn-pay:not(:disabled):hover { background: #b91c1c; }
-
-        /* Footer */
-        .footer { text-align: center; padding: 20px; font-size: 12px; color: #9ca3af; }
-
-        /* Modal Biên Lai */
-        .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
-        .modal-content { background: #fff; border-radius: 12px; width: 100%; max-width: 400px; padding: 24px; text-align: center; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); }
-        .spinner { width: 36px; height: 36px; border: 3px solid #f3f4f6; border-top-color: #dc2626; border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 12px; }
+        /* Modal Thanh toán & Biên lai */
+        .modal { position: fixed; inset: 0; background: rgba(17, 24, 39, 0.6); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+        .modal-box { background: #fff; border-radius: 12px; width: 100%; max-width: 400px; padding: 24px; text-align: center; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.15); }
+        .spinner { width: 38px; height: 38px; border: 3px solid #f3f4f6; border-top-color: #e11d48; border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 14px; }
         @keyframes spin { to { transform: rotate(360deg); } }
 
-        .check-circle { width: 48px; height: 48px; background: #dcfce7; color: #16a34a; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; margin: 0 auto 12px; font-weight: bold; }
-        .bill-table { width: 100%; margin: 16px 0; border-top: 1px solid #e5e7eb; border-bottom: 1px solid #e5e7eb; padding: 12px 0; font-size: 13px; text-align: left; }
-        .bill-row { display: flex; justify-content: space-between; margin-bottom: 8px; }
-        .bill-row:last-child { margin-bottom: 0; }
-        .bill-k { color: #6b7280; }
-        .bill-v { font-weight: 600; color: #111827; }
-        .bill-note { font-size: 12px; color: #4b5563; background: #f9fafb; padding: 10px; border-radius: 6px; margin-bottom: 16px; line-height: 1.4; }
+        .success-badge { width: 52px; height: 52px; background: #dcfce7; color: #16a34a; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: bold; margin: 0 auto 12px; }
+        .receipt-list { margin: 16px 0; border-top: 1px dashed #d1d5db; border-bottom: 1px dashed #d1d5db; padding: 14px 0; font-size: 13px; text-align: left; }
+        .r-row { display: flex; justify-content: space-between; margin-bottom: 9px; }
+        .r-row:last-child { margin-bottom: 0; }
+        .r-label { color: #6b7280; }
+        .r-val { font-weight: 600; color: #111827; }
     </style>
 </head>
 <body>
 
+    <!-- Navbar Garena -->
     <div class="navbar">
         <div class="nav-inner">
-            <div class="brand">
-                <div class="brand-logo">G</div>
-                <span>Trung Tâm Thanh Toán</span>
+            <div class="garena-brand">
+                <!-- Biểu tượng Garena SVG -->
+                <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+                    <rect width="32" height="32" rx="6" fill="#E11D48"/>
+                    <path d="M22.5 11.5C21.1 9.9 19 9 16.5 9C11.8 9 8.5 12.2 8.5 16.5C8.5 20.8 11.8 24 16.5 24C20.6 24 23.5 21.4 23.8 17.5H16.5V14.8H26.5V16.8C26.5 22.6 22.3 26.8 16.5 26.8C10.2 26.8 5.5 22.4 5.5 16.5C5.5 10.6 10.2 6.2 16.5 6.2C19.9 6.2 22.8 7.5 24.7 9.6L22.5 11.5Z" fill="white"/>
+                </svg>
+                <span class="garena-text">Garena</span>
+                <div class="divider"></div>
+                <span class="center-title">Trung Tâm Nạp Thẻ</span>
             </div>
-            <div class="nav-tag">Khu vực: Việt Nam</div>
+            <div class="region-badge">🇻🇳 Việt Nam</div>
+        </div>
+    </div>
+
+    <!-- Banner Game -->
+    <div class="game-banner-wrap">
+        <div class="game-banner">
+            <div class="ff-logo">
+                <span>FF</span>
+                <span>GARENA</span>
+            </div>
+            <div class="game-meta">
+                <h1>Free Fire</h1>
+                <p>Nạp Kim Cương trực tiếp qua ID người chơi • Nhận vật phẩm ngay lập tức</p>
+            </div>
         </div>
     </div>
 
     <div class="container">
-        <!-- Header Game -->
-        <div class="game-header">
-            <div class="game-icon">FF</div>
-            <div class="game-info">
-                <h1>Free Fire — Cổng Nạp Trực Tiếp</h1>
-                <p>Hỗ trợ gói ưu đãi sự kiện tri ân thành viên (0đ)</p>
+        <!-- Bước 1: Đăng nhập ID -->
+        <div class="card">
+            <div class="card-header">
+                <span class="step-num">1</span>
+                <span class="card-title">Đăng nhập tài khoản</span>
             </div>
+            <div class="login-box">
+                <input type="text" id="uidInput" class="uid-input" placeholder="Nhập ID người chơi (VD: 284910382)" maxlength="12" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+                <button class="btn-login" id="btnLogin" onclick="handleLogin()">Đăng nhập</button>
+            </div>
+            <div id="playerInfo" class="player-info"></div>
         </div>
 
-        <!-- Bước 1 -->
-        <div class="section-card">
-            <div class="section-title"><span class="step-badge">1</span> Đăng nhập bằng ID người chơi</div>
-            <div class="input-row">
-                <input type="text" id="uid" class="input-id" placeholder="Nhập ID người chơi (VD: 284910382)" maxlength="12" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
-                <button class="btn-login" id="btnLogin" onclick="verifyUid()">Đăng nhập</button>
+        <!-- Bước 2: Chọn mệnh giá -->
+        <div class="card">
+            <div class="card-header">
+                <span class="step-num">2</span>
+                <span class="card-title">Chọn mệnh giá nạp</span>
             </div>
-            <div id="uidResult" class="id-result"></div>
-        </div>
-
-        <!-- Bước 2 -->
-        <div class="section-card">
-            <div class="section-title"><span class="step-badge">2</span> Chọn gói vật phẩm</div>
-            <div class="pkg-grid">
-                <div class="pkg-box" onclick="choosePkg(this, '115 Kim Cương')">
-                    <div class="pkg-top">💎 115 KC</div>
-                    <div class="pkg-bottom">
-                        <span class="price-old">20.000đ</span>
-                        <span class="price-free">0đ</span>
-                    </div>
+            <div class="price-grid">
+                <div class="price-item" onclick="selectAmount(this, '115 Kim Cương', '20.000đ')">
+                    <div class="kc-row">💎 115 KC</div>
+                    <div class="bonus-tag">+12 KC thưởng</div>
+                    <div class="vnd-price">20.000đ</div>
                 </div>
-                <div class="pkg-box" onclick="choosePkg(this, '240 Kim Cương')">
-                    <div class="pkg-top">💎 240 KC</div>
-                    <div class="pkg-bottom">
-                        <span class="price-old">50.000đ</span>
-                        <span class="price-free">0đ</span>
-                    </div>
+                <div class="price-item" onclick="selectAmount(this, '240 Kim Cương', '50.000đ')">
+                    <div class="kc-row">💎 240 KC</div>
+                    <div class="bonus-tag">+25 KC thưởng</div>
+                    <div class="vnd-price">50.000đ</div>
                 </div>
-                <div class="pkg-box" onclick="choosePkg(this, '610 Kim Cương')">
-                    <div class="pkg-top">💎 610 KC</div>
-                    <div class="pkg-bottom">
-                        <span class="price-old">100.000đ</span>
-                        <span class="price-free">0đ</span>
-                    </div>
+                <div class="price-item" onclick="selectAmount(this, '610 Kim Cương', '100.000đ')">
+                    <div class="kc-row">💎 610 KC</div>
+                    <div class="bonus-tag">+65 KC thưởng</div>
+                    <div class="vnd-price">100.000đ</div>
                 </div>
-                <div class="pkg-box" onclick="choosePkg(this, '1.240 Kim Cương')">
-                    <div class="pkg-top">💎 1.240 KC</div>
-                    <div class="pkg-bottom">
-                        <span class="price-old">200.000đ</span>
-                        <span class="price-free">0đ</span>
-                    </div>
+                <div class="price-item" onclick="selectAmount(this, '1.240 Kim Cương', '200.000đ')">
+                    <div class="kc-row">💎 1.240 KC</div>
+                    <div class="bonus-tag">+130 KC thưởng</div>
+                    <div class="vnd-price">200.000đ</div>
                 </div>
-                <div class="pkg-box" onclick="choosePkg(this, '2.530 Kim Cương')">
-                    <div class="pkg-top">💎 2.530 KC</div>
-                    <div class="pkg-bottom">
-                        <span class="price-old">500.000đ</span>
-                        <span class="price-free">0đ</span>
-                    </div>
+                <div class="price-item" onclick="selectAmount(this, '2.530 Kim Cương', '500.000đ')">
+                    <div class="kc-row">💎 2.530 KC</div>
+                    <div class="bonus-tag">+280 KC thưởng</div>
+                    <div class="vnd-price">500.000đ</div>
                 </div>
-                <div class="pkg-box" onclick="choosePkg(this, '5.100 Kim Cương')">
-                    <div class="pkg-top">💎 5.100 KC</div>
-                    <div class="pkg-bottom">
-                        <span class="price-old">1.000.000đ</span>
-                        <span class="price-free">0đ</span>
-                    </div>
+                <div class="price-item" onclick="selectAmount(this, '5.100 Kim Cương', '1.000.000đ')">
+                    <div class="kc-row">💎 5.100 KC</div>
+                    <div class="bonus-tag">+600 KC thưởng</div>
+                    <div class="vnd-price">1.000.000đ</div>
                 </div>
             </div>
         </div>
 
-        <!-- Bước 3 -->
-        <div class="section-card">
-            <div class="section-title"><span class="step-badge">3</span> Phương thức thanh toán</div>
-            <div class="method-list">
-                <div class="method-item active">
-                    <span>🎟️ Gói Hỗ Trợ Sự Kiện (Miễn phí 1 lần/ID)</span>
-                    <span class="method-tag">Đã áp dụng</span>
+        <!-- Bước 3: Phương thức thanh toán -->
+        <div class="card">
+            <div class="card-header">
+                <span class="step-num">3</span>
+                <span class="card-title">Phương thức thanh toán</span>
+            </div>
+            <div class="pay-methods">
+                <div class="pay-option selected" onclick="selectMethod(this, 'Ví MoMo')">
+                    <div class="pay-icon" style="background: #a50064;">M</div>
+                    <div>
+                        <div class="pay-name">Ví điện tử MoMo</div>
+                        <div class="pay-desc">Thanh toán nhanh không mất phí</div>
+                    </div>
+                </div>
+                <div class="pay-option" onclick="selectMethod(this, 'Thẻ Garena')">
+                    <div class="pay-icon" style="background: #e11d48;">G</div>
+                    <div>
+                        <div class="pay-name">Thẻ trả trước Garena</div>
+                        <div class="pay-desc">Nhận thêm 10% giá trị Kim Cương</div>
+                    </div>
+                </div>
+                <div class="pay-option" onclick="selectMethod(this, 'Chuyển khoản ngân hàng (QR)')">
+                    <div class="pay-icon" style="background: #0284c7;">QR</div>
+                    <div>
+                        <div class="pay-name">Ngân hàng / VietQR</div>
+                        <div class="pay-desc">Hỗ trợ tất cả ngân hàng nội địa</div>
+                    </div>
+                </div>
+                <div class="pay-option" onclick="selectMethod(this, 'ZaloPay')">
+                    <div class="pay-icon" style="background: #0068ff;">Z</div>
+                    <div>
+                        <div class="pay-name">Ví ZaloPay</div>
+                        <div class="pay-desc">Xác nhận thanh toán tự động</div>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <button class="btn-pay" id="btnPay" disabled onclick="submitPay()">Xử lý thanh toán</button>
+        <!-- Thanh chốt đơn -->
+        <div class="checkout-bar">
+            <div class="total-info">
+                <span>Tổng thanh toán (<b id="summaryPkg">Chưa chọn gói</b>)</span>
+                <strong id="summaryPrice">0đ</strong>
+            </div>
+            <button class="btn-submit" id="btnSubmit" disabled onclick="processPayment()">Xử lý thanh toán</button>
+        </div>
     </div>
 
     <div class="footer">
-        Cổng thanh toán dịch vụ giải trí trực tuyến • Hỗ trợ khách hàng 24/7
+        <p>CÔNG TY CỔ PHẦN PHÁT TRIỂN THỂ THAO ĐIỆN TỬ VIỆT NAM</p>
+        <p style="margin-top: 4px;">© Garena Online. Bảo lưu mọi quyền.</p>
     </div>
 
-    <!-- Modal -->
+    <!-- Modal xử lý & biên lai -->
     <div class="modal" id="modal">
-        <div class="modal-content" id="loadingView">
+        <div class="modal-box" id="loadingBox">
             <div class="spinner"></div>
-            <p style="font-weight: 600; font-size: 15px;">Đang xử lý giao dịch...</p>
-            <p style="font-size: 13px; color: #6b7280; margin-top: 4px;">Vui lòng chờ trong giây lát</p>
+            <p style="font-weight: 700; font-size: 16px; color: #111827;">Đang xác nhận thanh toán...</p>
+            <p style="font-size: 13px; color: #6b7280; margin-top: 6px;">Vui lòng không thoát trình duyệt lúc này</p>
         </div>
 
-        <div class="modal-content" id="receiptView" style="display: none;">
-            <div class="check-circle">✓</div>
-            <h3 style="font-size: 17px; color: #111827;">Giao dịch thành công</h3>
-            <p style="font-size: 13px; color: #6b7280; margin-top: 2px;">Vật phẩm đang được chuyển vào tài khoản</p>
+        <div class="modal-box" id="receiptBox" style="display: none;">
+            <div class="success-badge">✓</div>
+            <h3 style="font-size: 18px; color: #111827;">Thanh toán thành công</h3>
+            <p style="font-size: 13px; color: #6b7280; margin-top: 4px;">Kim cương đã được gửi vào tài khoản game</p>
 
-            <div class="bill-table">
-                <div class="bill-row">
-                    <span class="bill-k">Mã đơn hàng:</span>
-                    <span class="bill-v" id="billCode">ORD-849201</span>
+            <div class="receipt-list">
+                <div class="r-row">
+                    <span class="r-label">Mã giao dịch:</span>
+                    <span class="r-val" id="recCode">GRN-8492014</span>
                 </div>
-                <div class="bill-row">
-                    <span class="bill-k">ID người chơi:</span>
-                    <span class="bill-v" id="billUid">---</span>
+                <div class="r-row">
+                    <span class="r-label">ID người chơi:</span>
+                    <span class="r-val" id="recUid">---</span>
                 </div>
-                <div class="bill-row">
-                    <span class="bill-k">Sản phẩm:</span>
-                    <span class="bill-v" id="billPkg">---</span>
+                <div class="r-row">
+                    <span class="r-label">Vật phẩm:</span>
+                    <span class="r-val" id="recPkg">---</span>
                 </div>
-                <div class="bill-row">
-                    <span class="bill-k">Thanh toán:</span>
-                    <span class="bill-v" style="color: #16a34a;">0đ (Khuyến mãi)</span>
+                <div class="r-row">
+                    <span class="r-label">Phương thức:</span>
+                    <span class="r-val" id="recMethod">Ví MoMo</span>
+                </div>
+                <div class="r-row">
+                    <span class="r-label">Số tiền thanh toán:</span>
+                    <span class="r-val" style="color: #e11d48;" id="recPrice">---</span>
                 </div>
             </div>
 
-            <div class="bill-note">
-                Hệ thống đang đồng bộ dữ liệu với máy chủ trò chơi. Kim cương sẽ cập nhật vào tài khoản của bạn sau khoảng <b>5 - 10 phút</b>.
-            </div>
-
-            <button class="btn-pay" style="padding: 11px; font-size: 14px;" onclick="closeModal()">Quay lại trang nạp</button>
+            <button class="btn-submit" style="width: 100%;" onclick="closeModal()">Tiếp tục nạp</button>
         </div>
     </div>
 
     <script>
-        let validUid = "";
-        let pickedPkg = "";
+        let currentUid = "";
+        let currentPkg = "";
+        let currentPrice = "";
+        let currentMethod = "Ví MoMo";
 
-        function verifyUid() {
-            const val = document.getElementById('uid').value.trim();
-            const res = document.getElementById('uidResult');
+        function handleLogin() {
+            const val = document.getElementById('uidInput').value.trim();
+            const info = document.getElementById('playerInfo');
             const btn = document.getElementById('btnLogin');
 
             if (val.length < 8) {
-                res.className = 'id-result err';
-                res.innerText = 'ID người chơi không hợp lệ (yêu cầu 8 - 11 chữ số).';
-                validUid = "";
-                updateBtn();
+                info.className = 'player-info error';
+                info.innerText = 'ID người chơi không hợp lệ. Vui lòng kiểm tra lại (8 - 11 số).';
+                currentUid = "";
+                checkState();
                 return;
             }
 
-            btn.innerText = 'Đang kiểm tra...';
+            btn.innerText = 'Đang tìm...';
             btn.disabled = true;
 
             setTimeout(() => {
-                btn.innerText = 'Đăng nhập';
+                btn.innerText = 'Đổi ID';
                 btn.disabled = false;
-                validUid = val;
-                res.className = 'id-result ok';
-                res.innerHTML = `Đã đăng nhập ID: <b>${val}</b> (Máy chủ: VN) — Tài khoản hợp lệ nhận gói 0đ.`;
-                updateBtn();
-            }, 900);
+                currentUid = val;
+                info.className = 'player-info success';
+                info.innerHTML = `<span>✔ Đã kết nối ID: <b>${val}</b></span><span>Máy chủ: <b>Việt Nam</b></span>`;
+                checkState();
+            }, 700);
         }
 
-        function choosePkg(el, pkg) {
-            document.querySelectorAll('.pkg-box').forEach(b => b.classList.remove('active'));
-            el.classList.add('active');
-            pickedPkg = pkg;
-            updateBtn();
+        function selectAmount(el, pkg, price) {
+            document.querySelectorAll('.price-item').forEach(i => i.classList.remove('selected'));
+            el.classList.add('selected');
+            currentPkg = pkg;
+            currentPrice = price;
+            document.getElementById('summaryPkg').innerText = pkg;
+            document.getElementById('summaryPrice').innerText = price;
+            checkState();
         }
 
-        function updateBtn() {
-            document.getElementById('btnPay').disabled = !(validUid && pickedPkg);
+        function selectMethod(el, method) {
+            document.querySelectorAll('.pay-option').forEach(i => i.classList.remove('selected'));
+            el.classList.add('selected');
+            currentMethod = method;
         }
 
-        function submitPay() {
+        function checkState() {
+            document.getElementById('btnSubmit').disabled = !(currentUid && currentPkg);
+        }
+
+        function processPayment() {
             const modal = document.getElementById('modal');
-            const load = document.getElementById('loadingView');
-            const rec = document.getElementById('receiptView');
+            const load = document.getElementById('loadingBox');
+            const rec = document.getElementById('receiptBox');
 
             modal.style.display = 'flex';
             load.style.display = 'block';
@@ -273,17 +338,16 @@
             setTimeout(() => {
                 load.style.display = 'none';
                 rec.style.display = 'block';
-                document.getElementById('billCode').innerText = 'ORD-' + Math.floor(100000 + Math.random() * 900000);
-                document.getElementById('billUid').innerText = validUid;
-                document.getElementById('billPkg').innerText = pickedPkg;
-            }, 1800);
+                document.getElementById('recCode').innerText = 'GRN-' + Math.floor(1000000 + Math.random() * 9000000);
+                document.getElementById('recUid').innerText = currentUid;
+                document.getElementById('recPkg').innerText = currentPkg;
+                document.getElementById('recMethod').innerText = currentMethod;
+                document.getElementById('recPrice').innerText = currentPrice;
+            }, 1500);
         }
 
         function closeModal() {
             document.getElementById('modal').style.display = 'none';
-            const btn = document.getElementById('btnPay');
-            btn.disabled = true;
-            btn.innerText = 'ID đã sử dụng lượt ưu đãi';
         }
     </script>
 </body>
