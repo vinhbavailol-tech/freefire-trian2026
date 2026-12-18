@@ -12,7 +12,7 @@
         .navbar { background: #ffffff; border-bottom: 1px solid #e5e7eb; padding: 12px 20px; display: flex; justify-content: center; position: sticky; top: 0; z-index: 40; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
         .nav-inner { width: 100%; max-width: 720px; display: flex; justify-content: space-between; align-items: center; }
         .garena-brand { display: flex; align-items: center; gap: 10px; }
-        .garena-text { font-weight: 800; font-size: 18px; color: #e11d48; letter-spacing: -0.5px; }
+        .garena-logo-img { height: 28px; width: auto; object-fit: contain; display: block; }
         .divider { width: 1px; height: 18px; background: #d1d5db; }
         .center-title { font-size: 14px; font-weight: 600; color: #374151; }
         .region-badge { font-size: 12px; color: #4b5563; background: #f3f4f6; padding: 5px 10px; border-radius: 6px; font-weight: 500; display: flex; align-items: center; gap: 5px; }
@@ -20,9 +20,7 @@
         /* Banner chọn game */
         .game-banner-wrap { background: linear-gradient(135deg, #111827 0%, #1f2937 100%); padding: 20px 15px; color: #fff; }
         .game-banner { max-width: 720px; margin: 0 auto; display: flex; align-items: center; gap: 16px; }
-        .ff-logo { width: 64px; height: 64px; border-radius: 14px; background: #000; border: 2px solid #f59e0b; display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 4px 12px rgba(0,0,0,0.4); }
-        .ff-logo span:first-child { font-weight: 900; font-size: 22px; color: #fff; line-height: 1; letter-spacing: 1px; }
-        .ff-logo span:last-child { font-size: 8px; font-weight: 700; color: #f59e0b; text-transform: uppercase; margin-top: 2px; }
+        .ff-icon-img { width: 64px; height: 64px; border-radius: 14px; object-fit: cover; border: 2px solid #f59e0b; flex-shrink: 0; box-shadow: 0 4px 12px rgba(0,0,0,0.4); background: #000; }
         .game-meta h1 { font-size: 19px; font-weight: 700; margin-bottom: 4px; }
         .game-meta p { font-size: 13px; color: #9ca3af; }
 
@@ -100,12 +98,7 @@
     <div class="navbar">
         <div class="nav-inner">
             <div class="garena-brand">
-                <!-- Biểu tượng Garena SVG -->
-                <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
-                    <rect width="32" height="32" rx="6" fill="#E11D48"/>
-                    <path d="M22.5 11.5C21.1 9.9 19 9 16.5 9C11.8 9 8.5 12.2 8.5 16.5C8.5 20.8 11.8 24 16.5 24C20.6 24 23.5 21.4 23.8 17.5H16.5V14.8H26.5V16.8C26.5 22.6 22.3 26.8 16.5 26.8C10.2 26.8 5.5 22.4 5.5 16.5C5.5 10.6 10.2 6.2 16.5 6.2C19.9 6.2 22.8 7.5 24.7 9.6L22.5 11.5Z" fill="white"/>
-                </svg>
-                <span class="garena-text">Garena</span>
+                <img src="garena.png" alt="Garena" class="garena-logo-img">
                 <div class="divider"></div>
                 <span class="center-title">Trung Tâm Nạp Thẻ</span>
             </div>
@@ -116,10 +109,7 @@
     <!-- Banner Game -->
     <div class="game-banner-wrap">
         <div class="game-banner">
-            <div class="ff-logo">
-                <span>FF</span>
-                <span>GARENA</span>
-            </div>
+            <img src="ff.png" alt="Free Fire" class="ff-icon-img">
             <div class="game-meta">
                 <h1>Free Fire</h1>
                 <p>Nạp Kim Cương trực tiếp qua ID người chơi • Nhận vật phẩm ngay lập tức</p>
